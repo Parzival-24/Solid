@@ -1,60 +1,62 @@
 <?php
 
-namespace App;
+namespace App\Contracts;
 
-interface ManageableInterface{
-    public function beManaged();
+use App\Domain\Animal;
+use App\Domain\RegistroPeso;
+
+// Interface SOLO de lectura 
+interface IAnimalReader
+{
+    public function buscarPorArete(string $arete): ?Animal;
+
+    public function listarPorRancho(int $ranchoId): array;
+
+    public function obtenerHistorialPeso(int $animalId): array;
+
+    public function calcularEstadisticasRancho(int $ranchoId): array;
 }
 
-interface WorkableInterface
+// Interface SOLO de escritura 
+interface IAnimalWriter
 {
-    public function work();
- 
-}
-interface SleepableInterface
-{
-    public function sleep();
- 
-}
+    public function crear(array $datos): Animal;
 
-class HumanWorker implements WorkableInterface, SleepableInterface, ManageableInterface
-{
+    public function actualizar(int $id, array $datos): Animal;
 
-    public function work()
-    {
-        return 'Humano Trabajando';
-    }
-    public function sleep()
-    {
-        return 'Humano Durmiendo';
-    }
+    public function eliminar(int $id): void;
+8
+    public function agregarRegistroPeso(
+        int $animalId,
+        RegistroPeso $registro
+    ): void;
 
-    public function beManaged()
-    {
-        $this->work();
-        $this->sleep();
-    }
+    public function asignarFotografia(
+        int $registroId,
+        string $urlFoto
+    ): void;
 }
 
-class Android implements WorkableInterface, ManageableInterface
+//  Clase de solo lectura
+class ReportadorSoloLectura implements IAnimalReader
 {
-    public function work() {
-         return 'Android Trabajando';
-    }
-    
-    public function beManaged()
+    public function buscarPorArete(string $arete): ?Animal
     {
-         $this->work();
+        return null;
     }
 
-    
-}
-
-
-class Captain
-{
-    public function manage(ManageableInterface $worker)
+    public function listarPorRancho(int $ranchoId): array
     {
-        $worker->beManaged();
+        return [];
+    }
+
+    public function obtenerHistorialPeso(int $animalId): array
+    {
+        return [];
+    }
+
+    public function calcularEstadisticasRancho(int $ranchoId): array
+    {
+        return [];
     }
 }
